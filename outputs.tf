@@ -37,3 +37,8 @@ output "key_vault_id" {
   description = "The ID of the Key Vault, if deployed."
   value       = var.deploy_key_vault ? azurerm_key_vault.this[0].id : null
 }
+
+output "cluster_identity_principal_id" {
+  description = "Principal ID of the user-assigned identity of the cluster control plane."
+  value       = azurerm_user_assigned_identity.aks.principal_id
+}
