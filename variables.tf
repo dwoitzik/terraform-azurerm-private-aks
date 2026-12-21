@@ -44,7 +44,7 @@ variable "firewall_private_ip" {
   description = <<-EOT
     Private IP of an Azure Firewall (or NVA) to force-tunnel all node egress through
     via a User Defined Route. This module never puts the AKS API server or nodes on
-    the public internet, so this is required, not optional — pair with
+    the public internet, so this is required, not optional. Pair with
     github.com/dwoitzik/azure-firewall-forced-tunneling if you don't already have a
     firewall deployed.
   EOT
@@ -107,5 +107,22 @@ variable "key_vault_name" {
 variable "tenant_id" {
   type        = string
   description = "Azure AD tenant ID for Key Vault access policies. Only used if deploy_key_vault is true."
+  default     = null
+}
+
+variable "network_policy" {
+  type        = string
+  description = "Network policy engine for the cluster: 'azure' (Azure Network Policy Manager, the 0.2.x value) or 'calico'. AKS ends support for Azure Network Policy Manager on Linux nodes on 2028-09-30."
+  default     = "azure"
+
+  validation {
+    condition     = contains(["azure", "calico"], var.network_policy)
+    error_message = "network_policy must be \"azure\" or \"calico\"."
+  }
+}
+
+variable "log_analytics_workspace_id" {
+  type        = string
+  description = "Resource ID of a Log Analytics workspace. When set, the module sends the AKS control plane logs (kube-audit-admin, kube-apiserver, kube-controller-manager, guard), the ACR login and repository events and the Key Vault AuditEvent log to it. Default null: no diagnostic settings."
   default     = null
 }

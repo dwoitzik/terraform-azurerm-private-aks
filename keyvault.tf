@@ -1,5 +1,5 @@
 # ==========================================
-# Key Vault — no public endpoint, RBAC authorization
+# Key Vault: no public endpoint, RBAC authorization
 # ==========================================
 
 data "azurerm_client_config" "current" {}
@@ -57,7 +57,7 @@ resource "azurerm_private_endpoint" "kv" {
   }
 }
 
-# Cluster's kubelet identity gets read access via CSI Secrets Store driver pattern —
+# Cluster's kubelet identity gets read access via CSI Secrets Store driver pattern:
 # grant the role, wiring up the SecretProviderClass is left to the consuming workload.
 resource "azurerm_role_assignment" "aks_kv_secrets_user" {
   count                = var.deploy_key_vault ? 1 : 0

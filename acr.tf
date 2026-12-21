@@ -1,5 +1,5 @@
 # ==========================================
-# Container Registry — no public endpoint, Premium SKU (required for Private Link)
+# Container Registry: no public endpoint, Premium SKU (required for Private Link)
 # ==========================================
 
 resource "azurerm_container_registry" "this" {
@@ -54,7 +54,7 @@ resource "azurerm_private_endpoint" "acr" {
   }
 }
 
-# Kubelet identity (the identity nodes actually pull images with) gets AcrPull —
+# Kubelet identity (the identity nodes actually pull images with) gets AcrPull:
 # never admin_enabled credentials, never a shared pull secret.
 resource "azurerm_role_assignment" "aks_acr_pull" {
   count                            = var.deploy_acr ? 1 : 0
